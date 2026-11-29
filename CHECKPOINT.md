@@ -24,3 +24,10 @@
 - 真实 CLI 样例从中国政府网获取了 2025-08-26 的范围内原始发布记录。小红书原链接受 robots.txt 限制，公开论文引文可作为二手证据导入，发布时间维持未知。抖音匿名链接未提供可用元数据。
 - 抖音视频垂搜和 Brave 查询适配器使用合成响应测试了契约和覆盖标注，缺少凭据，未做认证联网测试。
 - 下一步是普通 push 到 `origin/main` 并核查 Windows 与 Ubuntu CI 的实际结果。
+
+## 远端验收
+
+- 已普通推送到私有仓库的 `origin/main`，通过 GitHub 分支接口核对功能提交 `95ba91599cc71e0b79f6f77d3582ffe014c65e97`。
+- Windows Node 24 与 Ubuntu Node 22 均通过 12 项测试、CLI 帮助和离线样例。[推送 CI](https://github.com/xiaofeilovecoding/last30days4cn-skill/actions/runs/46284348571)
+- 两个平台都通过中文公开来源、社交平台限制标注和公开二手证据导入样例。[联网 CI](https://github.com/xiaofeilovecoding/last30days4cn-skill/actions/runs/46284389542)
+- 剩余的认证验证取决于抖音和 Brave 凭据。功能版本的公开验收已完成。本节为验收记录更新。
