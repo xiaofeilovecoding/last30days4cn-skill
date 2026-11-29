@@ -1,0 +1,18 @@
+[
+  {
+    "source": "authorized",
+    "public": true,
+    "basis": "合成离线样例",
+    "url": "https://example.org/camera-review",
+    "title": "国产相机续航实测（合成样例）",
+    "published": "2024-02-29",
+    "excerpt": "样例用于演示发布日期和原链接。"
+  },
+  {
+    "source": "public-index",
+    "basis": "合成索引样例",
+    "url": "https://example.net/camera-notes",
+    "title": "国产相机使用体验（合成样例）",
+    "indexed": "2024-02-29T16:00:00Z"
+  }
+]
