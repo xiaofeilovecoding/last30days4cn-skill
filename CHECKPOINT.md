@@ -31,3 +31,16 @@
 - Windows Node 24 与 Ubuntu Node 22 均通过 12 项测试、CLI 帮助和离线样例。[推送 CI](https://github.com/xiaofeilovecoding/last30days4cn-skill/actions/runs/46284348571)
 - 两个平台都通过中文公开来源、社交平台限制标注和公开二手证据导入样例。[联网 CI](https://github.com/xiaofeilovecoding/last30days4cn-skill/actions/runs/46284389542)
 - 剩余的认证验证取决于抖音和 Brave 凭据。功能版本的公开验收已完成。本节为验收记录更新。
+
+## 六平台并列验收
+
+- 范围限定在现有中文仓库。小红书、抖音、微博、B 站、知乎、微信公众号并列作为默认来源。没有找到可明确识别的自有模板，继续与指定上游的默认多源、宿主发现和聚合流程对照。
+- 实现独立平台选择、等额默认预算、搜寻状态、宿主公开搜索任务与回收、同平台内容去重和日期核验。已有私有 `origin/main` 的增量基点为 `78c4709aba654eced26ff29282ea2da8dd6074be`。
+- 核对出上游可选的 V2EX 和掘金，加为明确选择的中文开发者来源。默认六个平台仍等额分配。
+
+## 多平台公开实测
+
+- 同主题运行默认六源，预算 6 时每源各执行 1 次。另用独立平台参数运行 8 个案例。抖音、微博、B 站、知乎、V2EX、掘金核实了原内容发布时间。小红书和公众号各有一次站点搜索零条，引用查询取得原链接，其原页受 robots.txt 限制。 [平台矩阵](docs/chinese-sources.md) · [宿主观测](examples/platform-observations.json)
+- 认证渠道仍缺 Brave 和抖音凭据。接口和回退行为以合成测试核对。公开实测使用宿主搜索，CI 回放已观察的响应。
+- Windows Node 24.18.0 的 21 项测试、离线示例和八源观测回放通过。UTF-8 Skill 校验通过，Codex `skills/list` 从隔离项目发现新版 Skill。
+- 下一步为普通推送和核对 Windows 与 Ubuntu CI。远端 `main` 基点为 `78c4709aba654eced26ff29282ea2da8dd6074be`。

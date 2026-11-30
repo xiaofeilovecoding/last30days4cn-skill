@@ -23,3 +23,9 @@ Reviewed on 2026-11-30 using pinned source snapshots. This implementation uses N
 - Use Robots Exclusion Protocol for direct page access. A direct fetch cannot follow a redirect, send credentials or cookies, or run JavaScript. Search API availability, search API storage rights and provider quota are governed by their existing terms.
 
 - [HN Search API](https://hn.algolia.com/api), [Crossref filters](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-filters/), [Brave Web API](https://api-dashboard.search.brave.com/api-reference/web/search/get), [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309).
+
+## 中文多源验收增量
+
+再次核对上表所列 last30days-skill 修订中的 `SKILL.md`、`references/research-runbook.md` 与 `scripts/lib/pipeline.py`。采用其“先解析与规划，按来源执行，再用可追踪证据聚合”的组织方式，以及独立来源状态、平台原链接和不同来源的证据边界。上游 WebSearch 补充本地引擎。此处让宿主公开搜索承担无凭据时的默认查询，同时由本地引擎生成任务、限制预算、绑定响应和汇总。按六个平台等额分配默认额度，避免按渠道配置顺序耗尽。
+
+在当前工作区、用户本机 Codex 和 Agents Skill 目录里没有找到可明确识别为本项目自有模板的内容。上游普通候选包括 Reddit、X、YouTube 等，并明确将 V2EX 与掘金列为按意图启用的中文开发者来源。本实现让六个指定社交平台默认并列，另提供 V2EX 与掘金独立选配。V2EX 上游走 SoV2EX，掘金上游使用网站接口。本库使用相同的宿主公开索引与预算机制，无需调用这些额外站内接口。 [上游研究流程](https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/skills/last30days/references/research-runbook.md) · [V2EX 实现](https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/skills/last30days/scripts/lib/v2ex.py) · [掘金实现](https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/skills/last30days/scripts/lib/juejin.py)

@@ -173,7 +173,7 @@ test('deduplicated and conflicting dates, independent comparisons, index separat
   assert.deepEqual(repeated.evidence, report.evidence);
 });
 
-test('Chinese priority, expansions, locale, and failure coverage without credentials', async () => {
+test('Chinese defaults, expansions, locale and unconfigured coverage', async () => {
   const options = config({ topic: '国产相机', asOf: '2024-03-01' }, 'china');
   assert.equal(options.zone, 'Asia/Shanghai');
   assert.equal(options.window.from, '2024-02-01');
@@ -181,16 +181,21 @@ test('Chinese priority, expansions, locale, and failure coverage without credent
   assert.throws(() => config({ lang: 'en' }, 'china'), /仅支持/);
   const collected = await collect(options, { env: {}, fetcher: async () => json({ message: { items: [] } }) });
   const report = reportFor(options, collected);
-  assert.deepEqual(Object.keys(report.coverage.platforms), ['xiaohongshu', 'douyin', 'bilibili', 'zhihu', 'weibo', 'wechat']);
+  assert.deepEqual(Object.keys(report.coverage.platforms),
+    ['xiaohongshu', 'douyin', 'weibo', 'bilibili', 'zhihu', 'wechat', 'v2ex', 'juejin']);
   assert.equal(report.coverage.platforms.xiaohongshu.index.available, false);
   assert.equal(report.coverage.platforms.douyin.official.available, false);
+  assert.ok(Object.values(report.coverage.platforms).filter(platform => platform.selected)
+    .every(platform => platform.status === 'unconfigured' && platform.budget === 4));
+  assert.equal(report.coverage.platforms.v2ex.status, 'not_selected');
+  assert.equal(report.coverage.platforms.juejin.status, 'not_selected');
   assert.match(markDown(report), /小红书/);
 });
 
 test('Brave index timestamps and official Douyin payload stay in separate lanes', async () => {
   const env = { BRAVE_SEARCH_API_KEY: 'fixture-brave-key', DOUYIN_DEVICE_ID: '3141592653589793238',
     DOUYIN_ACCESS_TOKEN: 'fixture-douyin-secret' };
-  const options = config({ topic: '国产相机', source: ['douyin-official', 'brave-web'], budget: '2' }, 'china', env);
+  const options = config({ topic: '国产相机', source: ['douyin', 'xiaohongshu'], budget: '2' }, 'china', env);
   const collected = await collect(options, { env, fetcher: async (url, { headers }) => {
     if (url.hostname === 'open.douyin.com') {
       assert.equal(url.pathname, '/dy_open_api/v1/search/video/');
@@ -204,10 +209,10 @@ test('Brave index timestamps and official Douyin payload stay in separate lanes'
       ] } } });
     }
     assert.equal(headers['X-Subscription-Token'], env.BRAVE_SEARCH_API_KEY);
-    assert.match(url.searchParams.get('q'), /site:xiaohongshu\.com$/);
+    assert.match(url.searchParams.get('q'), /site:(?:www\.)?xiaohongshu\.com(?:\/explore)?$/);
     assert.equal(url.searchParams.get('freshness'), '2024-02-01to2024-03-01');
     return json({ web: { results: [
-      { url: 'https://www.xiaohongshu.com/explore/fixture', title: '国产相机笔记',
+      { url: 'https://www.xiaohongshu.com/explore/686e83e3000000002201ee27', title: '国产相机笔记',
         fetched_content_timestamp: 1709193600, page_age: '2024-02-28T00:00:00Z' },
       { url: 'https://example.org/irrelevant', title: 'Other domain' },
     ] } });

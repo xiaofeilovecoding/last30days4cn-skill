@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "observedOn": "2026-11-30",
+  "note": "宿主公开搜索实跑的代表性观测。仅保存命中的公开原链接和用于验证的时间标签。CI 回放此记录。",
+  "platforms": {
+    "xiaohongshu": {
+      "searches": [
+        "千禧年是在我离开家的那天结束的 中式梦核 site:www.xiaohongshu.com/explore",
+        "千禧年是在我离开家的那天结束的 中式梦核 \"xiaohongshu.com/explore/\""
+      ],
+      "status": "results",
+      "publishedDays": [],
+      "responses": [
+        {
+          "id": "204d404a08a4fb0831392f867125d1f33a0e365f29b7fcec08b77f13984dc9c5",
+          "status": "ok",
+          "results": []
+        },
+        {
+          "id": "08b054c563e785ae87de94e6ff58284cb3dfc6fd0a014c322a75827f8216439a",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://www.xiaohongshu.com/explore/686e83e3000000002201ee27",
+              "title": "千禧年是在我离开家的那天结束的",
+              "basisUrl": "https://jps.library.utoronto.ca/index.php/materialmerge/article/download/47454/34947/132819",
+              "verification": "robots_excluded"
+            }
+          ]
+        }
+      ]
+    },
+    "douyin": {
+      "searches": [
+        "DeepSeek 微信智能机器人 Python 编程 site:www.douyin.com/video"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2025-03-22"
+      ],
+      "responses": [
+        {
+          "id": "9b7661f15ee702cebb83a5a401e5ea28a9e4f745024f9e700ffccb94740c6587",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://www.douyin.com/video/7484467999416651048",
+              "title": "DeepSeek让你的微信秒变智能机器人",
+              "publication": {
+                "url": "https://www.douyin.com/video/7484467999416651048",
+                "text": "发布时间：2025-03-22 11:22",
+                "value": "2025-03-22"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "weibo": {
+      "searches": [
+        "微博智搜接入 DeepSeek 灰度测试 site:weibo.com"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2025-02-21"
+      ],
+      "responses": [
+        {
+          "id": "573960f798bdd535e3d974c3a55fc2964d1c756df0667a15ecd2cca8dbf327f9",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://www.weibo.com/7892270010/PfkoukjYf",
+              "title": "微博智搜接入DeepSeek 今日开启灰度测试",
+              "publication": {
+                "url": "https://www.weibo.com/7892270010/PfkoukjYf",
+                "text": "25-02-21 17:00 发布于 北京",
+                "value": "2025-02-21"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bilibili": {
+      "searches": [
+        "Python 3.14 发布 新特性 site:bilibili.com"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2025-10-08"
+      ],
+      "responses": [
+        {
+          "id": "d98c9870b99807fa3b737da50a447425660ac0322c04379d5680391b0f66af92",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://www.bilibili.com/video/BV1vtxYzYE8f/",
+              "title": "Python3.14发布了！来聊聊重要的新特性吧",
+              "publication": {
+                "url": "https://www.bilibili.com/video/BV1vtxYzYE8f/",
+                "text": "2025-10-08 18:09:14",
+                "value": "2025-10-08"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "zhihu": {
+      "searches": [
+        "Deepseek 稀疏注意力 DSA 落地 生产模型 site:zhuanlan.zhihu.com/p"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2026-09-02"
+      ],
+      "responses": [
+        {
+          "id": "bfe1d6e19b62300063bd6b96b61a8c94028553838a02bdb535656047cc41c0c3",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://zhuanlan.zhihu.com/p/2078529294188409613",
+              "title": "Deepseek是如何将稀疏注意力DSA落地到生产模型的",
+              "publication": {
+                "url": "https://zhuanlan.zhihu.com/p/2078529294188409613",
+                "text": "发布于 2026-09-02 17:09",
+                "value": "2026-09-02"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "wechat": {
+      "searches": [
+        "DeepSeek 官方信息发布及服务渠道 site:mp.weixin.qq.com/s",
+        "DeepSeek 官方信息发布及服务渠道 \"mp.weixin.qq.com/s/\""
+      ],
+      "status": "results",
+      "publishedDays": [],
+      "responses": [
+        {
+          "id": "6af92041a3318906de994017c5fee7608319815d8e5c03a37957a8f9ab92d5df",
+          "status": "ok",
+          "results": []
+        },
+        {
+          "id": "e640cfe22544251f1297dd2a61b640748f1396d4332a23b30c50a28946eff12d",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://mp.weixin.qq.com/s/u5coDiS5lXKjENlu1ghcoQ",
+              "title": "关于DeepSeek官方信息发布及服务渠道的说明",
+              "basisUrl": "https://developer.volcengine.com/articles/7540135042513633290",
+              "verification": "robots_excluded"
+            }
+          ]
+        }
+      ]
+    },
+    "v2ex": {
+      "searches": [
+        "Python 3.14 发布 2025 V2EX site:v2ex.com/t"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2025-10-08"
+      ],
+      "responses": [
+        {
+          "id": "85d65713c7f5db71bb8b2d4dcad2fab5351185079f9c3e077854893a14345f77",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://www.v2ex.com/t/1163727",
+              "title": "Python 3.14 已发布",
+              "publication": {
+                "url": "https://www.v2ex.com/t/1163727",
+                "text": "Oct 8, 2025",
+                "value": "2025-10-08"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "juejin": {
+      "searches": [
+        "DeepSeek V3.2 发布 2025 掘金 site:juejin.cn/post"
+      ],
+      "status": "results",
+      "publishedDays": [
+        "2025-12-02"
+      ],
+      "responses": [
+        {
+          "id": "951fd26555674477d6adeef0986cc926e68e244fb63a2ede4650eb87fc0ec06a",
+          "status": "ok",
+          "capped": true,
+          "results": [
+            {
+              "url": "https://juejin.cn/post/7578760341280604201",
+              "title": "PPIO 上线 DeepSeek-V3.2 正式版",
+              "publication": {
+                "url": "https://juejin.cn/post/7578760341280604201",
+                "text": "2025-12-02",
+                "value": "2025-12-02"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

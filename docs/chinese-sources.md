@@ -1,24 +1,24 @@
-# 中文来源调研
+# 中文平台矩阵与实测
 
-核验日期 2026-11-30。以下是公开文档与可访问性结论。接口需遵守各自权限、额度和使用条款，代码不复制来源站实现。
+2026-11-30 用宿主公开搜索逐平台执行 CLI 生成的独立任务，完成后提交同一任务 ID 的响应并聚合。表中日期来自公开索引提供的原内容页面所显示的发布时间。只取得引用的样例保留原链接和引用出处，发布时间未知。本次保留代表性样例，搜索引擎的输出会变化。
 
-| 来源 | 官方资料与已查范围 | 采用方式 |
+| 平台 | 默认查询与合格原内容 | 实测结果 |
 | --- | --- | --- |
-| 小红书 | 对照电商开放平台、账号授权、分享 SDK 与小程序公开入口。已查的文档没有提供通用第三方的公众笔记检索 API。主站 robots.txt 为部分明确列名的搜索索引代理放行 `/explore`，通用爬虫规则禁止访问。 | 合规公开索引站点检索、用户公开链接的权限检查，以及正规授权公开数据导入。CLI 不模拟获准的索引代理。索引受召回范围限制。 |
-| 抖音 | 用户指定的 `aweme.dy.video_search` 为 GET `/dy_open_api/v1/search/video/`，要求具备垂搜权限、client token、设备 ID。日期档位为不限、1 日、7 日、180 日，后续页需要 cursor 和首刷 search_id。另一个 `video.search` 接口是需用户授权且管理关键词的特定用途接口，官方标明只返回近 1 日。 | 使用指定垂搜接口，按预算取首屏，记录首屏上限，使用 `create_time` 本地判定。接口的相对过滤无法证明历史逐日覆盖。欠缺凭据时使用公开索引或原链接。未启用旧的管理型接口。 |
-| B 站 | 开放平台是开发者接入和授权入口。本次未验证面向通用第三方的全站公开检索能力。 | 公开索引 `site:bilibili.com` 与可访问的用户原链接。 |
-| 知乎 | 核查开放入口与站内公开搜索页面，未验证可供通用第三方使用的全站 API。 | 公开索引 `site:zhihu.com`、原链接。 |
-| 微博 | 开放平台有授权和商业数据等能力，未验证可公开通用的跨账号内容搜索 API。 | 公开索引 `site:weibo.com`、原链接。 |
-| 微信公众号 | 公众平台开发文档面向公众号运营与权限；已查能力不能当作跨公众号历史全文搜索。 | 公开索引 `site:mp.weixin.qq.com`、原链接。 |
-| 网页公开索引 | Brave Web Search 提供站点运算符、中文语言运算符、自定义 freshness 与抓取元数据。freshness 采用页面年龄，由发布或最后修改等日期决定。 | 小红书、抖音优先的独立站点查询。只把抓取和索引字段当作对应的观测。未配置凭据时允许从宿主的公开搜索导入候选。 |
+| 小红书 | 搜索 `explore` 或 `discovery/item` 下的笔记，另检索引用这些路径的公开文献。 | 站点查询零条。公开索引定位到[论文中的笔记引用](https://jps.library.utoronto.ca/index.php/materialmerge/article/download/47454/34947/132819)。[笔记原页](https://www.xiaohongshu.com/explore/686e83e3000000002201ee27) 的匿名直连被 robots.txt 排除。原帖发布日期未验证。 |
+| 抖音 | 搜索 `video`、`note`。有授权时可按平台预算使用抖音官方视频垂搜。 | 宿主搜索原页预览显示[视频](https://www.douyin.com/video/7484467999416651048)发布于 **2025-03-22 11:22**。单独打开动态 HTML 未取得正文。官方凭据接口仅做了合成响应契约测试。 |
+| 微博 | 搜索微博帖子和头条文章，识别公开的桌面与移动正文。 | [微博智搜原帖](https://www.weibo.com/7892270010/PfkoukjYf)显示 **2025-02-21 17:00**。宿主对部分微博地址受 robots.txt 限制，该条公开结果仍可读。 |
+| B 站 | 搜索公开的视频、动态或专栏原件。 | [Python 3.14 视频](https://www.bilibili.com/video/BV1vtxYzYE8f/)显示 **2025-10-08 18:09:14**。 |
+| 知乎 | 搜索知乎专栏和问答原件。 | [DSA 技术专栏](https://zhuanlan.zhihu.com/p/2078529294188409613)显示 **2026-09-02 17:09**。 |
+| 微信公众号 | 搜索 `mp.weixin.qq.com/s` 文章，并从公开检索中的转载或目录发现原文链接。 | 站点查询零条。[公开转载](https://developer.volcengine.com/articles/7540135042513633290)提供[公众号原文链接](https://mp.weixin.qq.com/s/u5coDiS5lXKjENlu1ghcoQ)。原页匿名访问被 robots.txt 排除，发布时间未验证。搜狗微信搜索入口可见，本宿主无法读取其查询结果页。 |
+| V2EX（选配） | 搜索公开主题原文，参数为 `--source v2ex`。 | [Python 3.14 主题](https://www.v2ex.com/t/1163727)的作者行显示 **2025-10-08**。 |
+| 掘金（选配） | 搜索公开技术文章，参数为 `--source juejin`。 | [DeepSeek-V3.2 文章](https://juejin.cn/post/7578760341280604201)的作者行显示 **2025-12-02**。 |
 
-- 小红书入口。[电商开放平台](https://open.xiaohongshu.com/)、[账号授权](https://openaccount.xiaohongshu.com/docs/quick-start)、[分享开放平台](https://agora.xiaohongshu.com/)、[小程序开放平台](https://miniapp.xiaohongshu.com/)、[robots.txt](https://www.xiaohongshu.com/robots.txt)。
-- 抖音入口。[抖音视频垂搜](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search/)、[关键词视频搜索](https://open.douyin.com/platform/resource/docs/openapi/search-management/keywords-video-list/keywords-video/)、[robots.txt](https://www.douyin.com/robots.txt)。
-- 补充入口。[哔哩哔哩开放平台](https://open.bilibili.com/)、[知乎公开搜索](https://www.zhihu.com/search)、[微博开放平台](https://open.weibo.com/)、[微信公众平台开发概述](https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Overview.html)。
-- 公开索引。[Brave 查询参数](https://api-dashboard.search.brave.com/api-reference/web/search/get)、[搜索运算符](https://api-dashboard.search.brave.com/documentation/resources/search-operators)。
+同主题默认入口用预算 6 实跑，六个平台各获 1 次宿主查询，小红书和公众号的站点结果为零，另四个平台发现原帖。逐平台改用目标主题后，小红书和公众号各有一次零条和一次找到未定日期的原链接，源站访问能力受限。六条已核验日期的原内容（含 V2EX、掘金）和两条日期受限的原链接可通过离线回放复核。 [平台观测](../examples/platform-observations.json)
 
-## 公开证据路径
+## 官方能力和选择
 
-优先利用官方 API 或获准的公开索引，再用原始页面确认。当只有转载、论文引文、搜索摘要或日期提示时，保存其出处并将证据保留在未确定发布时间的位置。公开文件的署名日期、成文日期和发布日可能不同。来源报告保留这些区别。
-
-导入机制不绑定未经核实的数据商。用户可以提交有正规授权、能共享的公开证据与出处。小红书即使出现在公开文献引文中，也可能无法匿名打开原笔记。引用使用不含令牌的原链接，并在 JSON 中注明二手出处与来源覆盖。
+- 小红书的账号开放平台当前公开 scope 主要为账号基础信息。小程序 AI 文档另描述站内笔记库和检索能力，未核实本项目有权通过该能力做站外公开全量检索。本实现使用宿主索引或获授权的公开数据。 [开放平台授权范围](https://openaccount.xiaohongshu.com/docs/scope) · [小程序 AI 能力](https://miniapp.xiaohongshu.com/doc/DC897827) · [robots.txt](https://www.xiaohongshu.com/robots.txt)
+- 抖音官方垂搜为 `GET /dy_open_api/v1/search/video/`，要求应用垂搜权限、client token 与设备 ID。相对档位为不限、1 日、7 日、180 日，程序读取首屏，用 `create_time` 复核。旧的 `video.search` 接口需管理关键词与用户授权，只返回近期一天内容。 [指定官方搜索接口](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search/) · [旧关键词接口](https://open.douyin.com/platform/resource/docs/openapi/search-management/keywords-video-list/keywords-video/)
+- B 站和微博提供各自开放平台，知乎提供公开检索入口。此次在这三家使用公开宿主索引。 [哔哩哔哩开放平台](https://open.bilibili.com/) · [微博开放平台](https://open.weibo.com/) · [知乎搜索](https://www.zhihu.com/search)
+- 腾讯公开文档描述微信搜一搜。搜狗公开产品入口提供公众号检索界面。未核实可直接接入本项目的官方跨账号公开搜索 API。 [微信搜一搜](https://www.tencent.net.cn/zh-cn/products/weixin-search/) · [搜狗微信搜索](https://weixin.sogou.com/)
+- Brave 是六个平台可选的授权网页索引。其日期筛选使用页面年龄，包含发布或修改等信号。将结果作为证据线索，再依据明确的原帖发布时间归类。该渠道缺少凭据，本轮未做认证联网。 [Brave 搜索 API](https://api-dashboard.search.brave.com/api-reference/web/search/get)
