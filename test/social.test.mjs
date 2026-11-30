@@ -155,6 +155,7 @@ test('host replies require a matching task and only original publication fields 
   assert.equal(report.evidence[0].observations.filter(item => item.published).length, 1);
   assert.equal(report.evidence[1].status, 'unknown');
   await assert.rejects(collect(options, { env: {}, ledger: initial.ledger, hostResponses: [raw] }), /task ID/);
+  await assert.rejects(collect(config({ source: ['none'] }), { env: {}, hostResponses: [raw] }), /task ID/);
 });
 
 test('a host quota response pauses that channel without claiming the other planned queries ran', async () => {

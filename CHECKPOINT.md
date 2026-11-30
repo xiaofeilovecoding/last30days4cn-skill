@@ -44,3 +44,9 @@
 - 认证渠道仍缺 Brave 和抖音凭据。接口和回退行为以合成测试核对。公开实测使用宿主搜索，CI 回放已观察的响应。
 - Windows Node 24.18.0 的 21 项测试、离线示例和八源观测回放通过。UTF-8 Skill 校验通过，Codex `skills/list` 从隔离项目发现新版 Skill。
 - 下一步为普通推送和核对 Windows 与 Ubuntu CI。远端 `main` 基点为 `78c4709aba654eced26ff29282ea2da8dd6074be`。
+
+## 多源版本远端验收
+
+- 已普通推送到现有私有 `origin/main`，GitHub 核对功能提交为 `e9557585cbcf6223dba6174c5187568c131fc64d`。
+- Windows Node 24 与 Ubuntu Node 22 的 21 项测试、离线样例和八平台实测观测回放均通过。 [GitHub Actions](https://github.com/xiaofeilovecoding/last30days4cn-skill/actions/runs/46328269052)
+- 小红书和公众号的原帖发布日期仍受原页访问能力限制。后续认证验证需具备抖音和 Brave 的对应授权凭据。已发布功能的宿主和 CLI 验收记录见 [平台矩阵](docs/chinese-sources.md)。
